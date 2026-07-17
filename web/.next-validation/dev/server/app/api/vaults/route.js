@@ -1,0 +1,11 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/vaults/route.js")
+R.c("server/chunks/_0n5lon-._.js")
+R.c("server/chunks/node_modules_next_075lbh3._.js")
+R.c("server/chunks/node_modules_viem__esm_1fe_vp_._.js")
+R.c("server/chunks/node_modules_@noble_curves_esm_2164tm0._.js")
+R.c("server/chunks/node_modules_ox__esm_0cgfyli._.js")
+R.c("server/chunks/node_modules_1f8uth_._.js")
+R.c("server/chunks/[root-of-the-server]__1xm8zrr._.js")
+R.c("server/chunks/_next-internal_server_app_api_vaults_route_actions_0asl5f3.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/vaults/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/vaults/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

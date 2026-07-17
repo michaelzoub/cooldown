@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: var(--page-background);
+  --color-surface: var(--surface-background);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-default);
+  --color-lilac: var(--primary-purple);
+  --color-lilac-dark: var(--primary-purple-strong);
+  --color-lilac-soft: var(--selected-background);
+  --color-periwinkle: var(--accent-blue);
+  --color-sage-soft: var(--success-background);
+  --color-sage-strong: var(--success-text);
+  --color-sand-soft: var(--warning-background);
+  --color-sand-strong: var(--warning-text);
+  --color-rose-soft: var(--danger-background);
+  --color-rose-strong: var(--danger-text);
+}
+
+:root {
+  color-scheme: light;
+  --page-background: #fbfaf7;
+  --surface-background: #fffefb;
+  --surface-subtle: #f7f4ef;
+  --text-primary: #27242e;
+  --text-muted: #6f6977;
+  --text-placeholder: #7f7883;
+  --border-default: #e7e1d9;
+  --border-strong: #d8d0c6;
+  --border-control: #9c9287;
+  --primary-purple: #7562c8;
+  --primary-purple-strong: #5c479f;
+  --primary-purple-hover: #4f3b8e;
+  --accent-blue: #6984dc;
+  --selected-background: #f0ecf8;
+  --selected-border: #8d79d6;
+  --success-background: #e2ece0;
+  --success-text: #456449;
+  --warning-background: #f2e7d7;
+  --warning-text: #765a37;
+  --danger-background: #f3dfdc;
+  --danger-text: #884c48;
+  --danger-hover: #ead0cc;
+  --overlay: rgb(39 36 46 / 0.38);
+  --accent-gradient: linear-gradient(135deg, #7657cf 0%, #6967d2 52%, #607fd4 100%);
+  --gradient-vault-atmosphere:
+    radial-gradient(circle at 22% 18%, rgb(153 142 238 / 0.28), transparent 42%),
+    radial-gradient(circle at 78% 72%, rgb(105 145 220 / 0.24), transparent 44%);
+  --shadow-preview: 0 28px 72px rgb(63 52 91 / 0.11), 0 5px 18px rgb(63 52 91 / 0.06);
+  --shadow-float: 0 16px 42px rgb(63 52 91 / 0.1);
+  --shadow-frame: 0 18px 50px rgb(63 52 91 / 0.055);
+  --shadow-button:
+    0 0 0 0.5px rgb(39 36 46 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05),
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(39 36 46 / 0.14),
+    0 2px 4px rgb(39 36 46 / 0.04);
+  --radius-compact: 0.5rem;
+  --radius-button: 0.5rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-preview: 1.5rem;
+  --content-max: 73.75rem;
+  --flow-max: 65rem;
+  --onboarding-max: 56.25rem;
+  --header-height: 4.25rem;
+  --page-gutter: clamp(1.25rem, 4vw, 2rem);
+  --section-space: clamp(4.5rem, 8vw, 7rem);
+  --font-body: "DM Sans", "Avenir Next", sans-serif;
+  --font-display: "Newsreader", "Iowan Old Style", serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--page-background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--selected-background);
+  color: var(--text-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--primary-purple-strong);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.page-reveal {
+  animation: page-reveal 240ms var(--ease-out) both;
+}
+
+.orbit-ring {
+  animation: orbit-drift 24s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-ring-reverse {
+  animation: orbit-drift-reverse 30s linear infinite;
+  transform-origin: center;
+}
+
+.landing-rail {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  border-inline: 1px solid color-mix(in srgb, var(--border-default) 70%, transparent);
+  padding-inline: var(--page-gutter);
+}
+
+.app-page {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.ui-button {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    filter 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.ui-button[data-variant="default"] {
+  background: var(--accent-gradient);
+  text-shadow: 0 1px 1px rgb(39 36 46 / 0.14);
+}
+
+.ui-button:active:not(:disabled) {
+  box-shadow: none;
+  transform: scale(0.96);
+}
+
+.ui-input {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.nav-link {
+  transition: color 150ms ease;
+}
+
+.vault-nav-link {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.vault-nav-link:active {
+  transform: scale(0.99);
+}
+
+.ui-icon-button {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+.ui-icon-button:active {
+  transform: scale(0.96);
+}
+
+.selectable-card {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.selectable-card:active {
+  transform: scale(0.99);
+}
+
+.step-panel {
+  animation: step-enter 180ms var(--ease-out) both;
+}
+
+.dialog-overlay[data-state="open"] {
+  animation: dialog-fade 160ms ease-out both;
+}
+
+.dialog-content[data-state="open"] {
+  animation: dialog-sheet-enter 200ms var(--ease-out) both;
+}
+
+@keyframes page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbit-drift {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-drift-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-button[data-variant="default"]:hover:not(:disabled) {
+    filter: saturate(1.08) brightness(0.96);
+  }
+
+  .ui-button[data-variant="secondary"]:hover,
+  .ui-button[data-variant="ghost"]:hover {
+    background: var(--selected-background);
+  }
+
+  .ui-button[data-variant="ghost"]:hover {
+    color: var(--text-primary);
+  }
+
+  .ui-button[data-variant="destructive"]:hover {
+    background: var(--danger-hover);
+  }
+
+  .nav-link:hover,
+  .ui-icon-button:hover,
+  .vault-nav-link:hover {
+    color: var(--text-primary);
+  }
+
+  .ui-icon-button:hover,
+  .vault-nav-link:hover {
+    background: var(--selected-background);
+  }
+
+  .selectable-card:hover {
+    border-color: color-mix(in srgb, var(--primary-purple) 58%, var(--border-default));
+  }
+}
+
+.editorial-rule {
+  position: relative;
+}
+
+.editorial-rule::before {
+  position: absolute;
+  top: 0;
+  left: max(var(--page-gutter), calc((100% - var(--content-max)) / 2 + var(--page-gutter)));
+  width: min(6rem, 20vw);
+  height: 1px;
+  content: "";
+  background: var(--accent-gradient);
+}
+
+@media (pointer: coarse) {
+  .ui-button,
+  .ui-icon-button,
+  .selectable-card {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-ring,
+  .orbit-ring-reverse,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  .page-reveal,
+  .step-panel,
+  .dialog-content,
+  .dialog-overlay {
+    animation: reduced-fade 140ms ease-out both;
+  }
+
+  .ui-button,
+  .ui-icon-button,
+  .selectable-card,
+  .mobile-setup-dock,
+  .vault-nav-link {
+    transform: none !important;
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+
+  .mobile-setup-dock {
+    transition-duration: 120ms !important;
+  }
+}
+
+@keyframes reduced-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

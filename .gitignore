@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.env.local
+node_modules/
+.next/
+.next-dev/
+out/
+cache/
+broadcast/
+contracts/lib/
+contracts/out/
+contracts/cache/
+coverage/
+*.log
+
+# Keep local credentials and network configuration out of version control.
+# Example templates remain shareable for onboarding.
+web/.env
+web/.env.*
+!web/.env.example
+contracts/.env
+contracts/.env.*
+!contracts/.env.example

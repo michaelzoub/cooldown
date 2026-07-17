@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Monad Foundry
+        uses: category-labs/foundry-toolchain@v1
+      - name: Install contract dependencies
+        working-directory: contracts
+        run: forge install --no-git OpenZeppelin/openzeppelin-contracts foundry-rs/forge-std
+      - name: Test contracts
+        working-directory: contracts
+        run: forge test -vvv
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+

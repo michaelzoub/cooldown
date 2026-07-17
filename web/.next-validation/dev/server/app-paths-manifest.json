@@ -1,0 +1,6 @@
+{
+  "/api/health/route": "app/api/health/route.js",
+  "/api/transactions/receipt/route": "app/api/transactions/receipt/route.js",
+  "/api/vaults/route": "app/api/vaults/route.js",
+  "/api/webhooks/transactions/route": "app/api/webhooks/transactions/route.js"
+}
